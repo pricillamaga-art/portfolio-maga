@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Web Developer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --ink: #0f0d0a;
+    --gold: #c9a84c;
+    --gold-light: #e8d08a;
+    --rust: #b84c1e;
+    --muted: #6b6457;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 40px rgba(15,13,10,0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 2rem;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 80%, rgba(201,168,76,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 20%, rgba(184,76,30,0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.0;
+    animation: fadeUp 0.8s 0.1s ease both;
+    position: relative;
+    z-index: 1;
+  }
+
+  header h1 span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .tagline {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    color: rgba(245,240,232,0.6);
+    font-weight: 300;
+    max-width: 480px;
+    line-height: 1.7;
+    animation: fadeUp 0.9s 0.2s ease both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3.5rem;
+    animation: fadeUp 1s 0.35s ease both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.45);
+    margin-top: 0.3rem;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(245,240,232,0.3);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: fadeUp 1.2s 0.6s ease both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── SKILLS BAR ── */
+  .skills-bar {
+    background: var(--gold);
+    padding: 1rem 2rem;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .skills-ticker {
+    display: inline-flex;
+    gap: 3rem;
+    animation: ticker 25s linear infinite;
+  }
+
+  .skills-ticker span {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .skills-ticker span::before {
+    content: '✦ ';
+    opacity: 0.6;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 2rem; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-label::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 40px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    max-width: 600px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--muted);
+    margin-top: 1.5rem;
+  }
+
+  .about-image-placeholder {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: var(--ink);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-image-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 30% 70%, rgba(201,168,76,0.2), transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 20%, rgba(184,76,30,0.15), transparent 60%);
+  }
+
+  .about-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.3);
+    position: relative;
+    z-index: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .about-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    position: absolute;
+    bottom: 2rem;
+    left: 1.5rem;
+    z-index: 2;
+  }
+
+  .about-name small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.45);
+    margin-top: 0.2rem;
+  }
+
+  .contact-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.8rem;
+  }
+
+  .contact-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--ink);
+    font-size: 0.82rem;
+    padding: 0.45rem 1rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .contact-chip:hover {
+    background: rgba(201,168,76,0.18);
+    border-color: var(--gold);
+  }
+
+  .contact-chip .chip-icon { font-size: 0.9rem; }
+
+  .expertise-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+  }
+
+  .exp-pill {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.3rem 0.75rem;
+    border-radius: 3px;
+  }
+
+  .corner-accent {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 40%;
+    height: 40%;
+    border-bottom: 3px solid var(--gold);
+    border-right: 3px solid var(--gold);
+  }
+
+  /* ── PROJECTS ── */
+  #projects {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .projects-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .projects-grid {
+    margin-top: 3.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201,168,76,0.45);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .project-card:hover .card-arrow { transform: translate(3px, -3px); }
+
+  .card-thumbnail {
+    height: 190px;
+    background: linear-gradient(135deg, #1a1814 0%, #242018 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .thumb-icon {
+    font-size: 3rem;
+    position: relative;
+    z-index: 1;
+    filter: grayscale(0.2);
+  }
+
+  .card-category-pill {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+  }
+
+  .card-body { padding: 1.5rem; }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .card-arrow {
+    font-size: 1.1rem;
+    color: var(--gold);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    margin-left: 0.5rem;
+    margin-top: 2px;
+  }
+
+  .card-url {
+    font-size: 0.72rem;
+    color: rgba(201,168,76,0.55);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.9rem;
+    word-break: break-all;
+  }
+
+  .card-desc {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 1.2rem;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.06);
+    color: rgba(245,240,232,0.45);
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .services-grid {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-item {
+    padding: 2rem 1.5rem;
+    border: 1px solid rgba(15,13,10,0.1);
+    border-radius: 6px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .service-item:hover {
+    border-color: var(--gold);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.1);
+  }
+
+  .service-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* ── CTA ── */
+  #contact {
+    background: var(--ink);
+    text-align: center;
+    padding: 7rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 100%, rgba(201,168,76,0.13), transparent 60%);
+    pointer-events: none;
+  }
+
+  #contact .section-label { justify-content: center; }
+  #contact .section-label::after { display: none; }
+
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 900;
+    color: var(--cream);
+    margin: 1rem 0 1.5rem;
+    line-height: 1.1;
+  }
+
+  .cta-title span { color: var(--gold); }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: rgba(245,240,232,0.45);
+    margin-bottom: 3rem;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .cta-btn:hover {
+    background: var(--gold-light);
+    transform: scale(1.04);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080705;
+    padding: 2rem;
+    text-align: center;
+    color: rgba(245,240,232,0.2);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes ticker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50%       { opacity: 0.8; transform: scaleY(1.2); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.3s, backdrop-filter 0.3s;
+  }
+
+  nav.scrolled {
+    background: rgba(15,13,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(245,240,232,0.55);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    #about {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      padding: 4rem 1.5rem;
+    }
+    .about-image-placeholder { max-width: 260px; margin: 0 auto; }
+    .header-stats { gap: 2rem; }
+    .nav-links { display: none; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .header-stats { flex-wrap: wrap; gap: 1.5rem; }
+  }
+
+  /* thumbnail unique bg per card */
+  .thumb-1 { background: linear-gradient(135deg, #1a1025 0%, #2a1040 100%); }
+  .thumb-2 { background: linear-gradient(135deg, #0d1f1a 0%, #1a3529 100%); }
+  .thumb-3 { background: linear-gradient(135deg, #1f1008 0%, #342010 100%); }
+  .thumb-4 { background: linear-gradient(135deg, #0d1825 0%, #162540 100%); }
+  .thumb-5 { background: linear-gradient(135deg, #1a0d12 0%, #2e1520 100%); }
+  .thumb-6 { background: linear-gradient(135deg, #1a1508 0%, #2e280f 100%); }
+  .thumb-7 { background: linear-gradient(135deg, #091a0d 0%, #132b18 100%); }
+  .thumb-8 { background: linear-gradient(135deg, #0d1020 0%, #161930 100%); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">Maga</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header>
+  <div class="grid-lines"></div>
+  <div class="badge">Web Developer &amp; Performance Marketing Specialist</div>
+  <h1>Maga<span>Builds &amp; Grows.</span></h1>
+  <p class="tagline">B.E · M.E Computer Science &amp; Engineering · 8 Years Experience · Web Development + Google &amp; Meta Ads</p>
+  <div class="header-stats">
+    <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Live Websites</div></div>
+    <div class="stat"><div class="stat-num">6+</div><div class="stat-label">Years in Ads</div></div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</header>
+
+<!-- SKILLS TICKER -->
+<div class="skills-bar">
+  <div class="skills-ticker">
+    <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>WordPress</span>
+    <span>Responsive Design</span><span>UI/UX</span><span>SEO</span><span>E-Commerce</span>
+    <span>CMS Development</span><span>PHP</span><span>Web Performance</span><span>Landing Pages</span>
+    <!-- duplicate for seamless loop -->
+    <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>WordPress</span>
+    <span>Responsive Design</span><span>UI/UX</span><span>SEO</span><span>E-Commerce</span>
+    <span>CMS Development</span><span>PHP</span><span>Web Performance</span><span>Landing Pages</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section>
+  <div id="about">
+    <div class="about-image-placeholder">
+      <div class="about-initials">M</div>
+      <div class="about-name">Maga<small>B.E · M.E · CSE</small></div>
+      <div class="corner-accent"></div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Web Developer &amp; Performance Marketer</h2>
+      <p>I'm <strong>Maga</strong> — a B.E &amp; M.E graduate in Computer Science &amp; Engineering with <strong>8 years of experience</strong> sitting at the intersection of web development and digital performance marketing.</p>
+      <p>On the development side, I build fast, purposeful websites across industries — from e-commerce and hospitality to legal, research, and industrial platforms. Every site I deliver is crafted for real-world performance: clean code, responsive design, and a seamless user experience.</p>
+      <p>On the marketing side, I'm a results-driven Digital Marketing Specialist with 6+ years driving measurable ROI through <strong>Google Ads</strong> (Search, Display, Shopping, Performance Max) and <strong>Meta Ads</strong> (Facebook &amp; Instagram). I've managed high-budget campaigns for fashion, silk, laboratory informatics, and high-growth B2B technology brands — consistently improving CPA, ROAS, and organic visibility. I bring together cross-functional teams, manage multiple brand accounts simultaneously, and deliver data-backed strategies that move the needle.</p>
+      <p>Whether you need a website built or your ad spend optimised — I deliver both.</p>
+
+      <div class="expertise-pills">
+        <span class="exp-pill">Google Ads</span>
+        <span class="exp-pill">Meta Ads</span>
+        <span class="exp-pill">SEO</span>
+        <span class="exp-pill">Web Development</span>
+        <span class="exp-pill">Performance Max</span>
+        <span class="exp-pill">E-Commerce</span>
+        <span class="exp-pill">ROAS Optimisation</span>
+        <span class="exp-pill">Brand Management</span>
+      </div>
+
+      <div class="contact-chips">
+        <a class="contact-chip" href="mailto:pricillamaga@gmail.com">
+          <span class="chip-icon">✉️</span> pricillamaga@gmail.com
+        </a>
+        <a class="contact-chip" href="tel:+919094697598">
+          <span class="chip-icon">📞</span> +91 9094697598
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-inner">
+    <div class="section-label">Featured Work</div>
+    <h2 class="section-title" style="color:var(--cream);">8 Live Websites Delivered</h2>
+
+    <div class="projects-grid">
+
+      <!-- 1 Pubrica -->
+      <div class="project-card" onclick="window.open('https://pubrica.com/','_blank')">
+        <div class="card-thumbnail thumb-1">
+          <span class="thumb-icon">🔬</span>
+          <span class="card-category-pill">Academic / Research</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            Pubrica
+            <span class="card-arrow">↗</span>
+          </div>
+          <div class="card-url">pubrica.com</div>
+          <p class="card-desc">A comprehensive academic services platform offering research writing, statistical analysis, publication support, and editing for scholars worldwide.</p>
+          <div class="card-tags">
+            <span class="tag">Service Portal</span>
+            <span class="tag">CMS</span>
+            <span class="tag">SEO</span>
+            <span class="tag">Multi-page</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Shadowetail -->
+      <div class="project-card" onclick="window.open('https://www.shadowetail.com/','_blank')">
+        <div class="card-thumbnail thumb-2">
+          <span class="thumb-icon">🛍️</span>
+          <span class="card-category-pill">E-Commerce / Retail</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            Shadowetail
+            <span class="card-arrow">↗</span>
+          </div>
+          <div class="card-url">shadowetail.com</div>
+          <p class="card-desc">A modern retail e-commerce website with product listings, category navigation, and a smooth checkout experience built for conversions.</p>
+          <div class="card-tags">
+            <span class="tag">E-Commerce</span>
+            <span class="tag">Product Catalog</span>
+            <span class="tag">Responsive</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 iBuyChemikals -->
+      <div class="project-card" onclick="window.open('https://www.ibuychemikals.com/','_blank')">
+        <div class="card-thumbnail thumb-3">
+          <span class="thumb-icon">⚗️</span>
+          <span class="card-category-pill">B2B / Chemical Supply</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            iBuyChemikals
+            <span class="card-arrow">↗</span>
+          </div>
+          <div class="card-url">ibuychemikals.com</div>
+          <p class="card-desc">A B2B chemical procurement platform featuring a structured product catalogue, industry categories, and inquiry-driven lead generation flows.</p>
+          <div class="card-tags">
+            <span class="tag">B2B Portal</span>
+            <span class="tag">Catalogue</span>
+            <span class="tag">Lead Gen</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Madras Marina -->
+      <div class="project-card" onclick="window.open('http://madrasmarina.ca/','_blank')">
+        <div class="card-thumbnail thumb-4">
+          <span class="thumb-icon">🍽️</span>
+          <span class="card-category-pill">Restaurant / Hospitality</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            Madras Marina
+            <span class="card-arrow">↗</span>
+          </div>
+          <div class="card-url">madrasmarina.ca</div>
+          <p class="card-desc">An elegant restaurant website for a Canadian South Indian dining establishment, showcasing menus, ambiance, location, and online reservation info.</p>
+          <div class="card-tags">
+            <span class="tag">Restaurant</span>
+            <span class="tag">Branding</span>
+            <span class="tag">Canada</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Bala Flower Shop -->
+      <div class="project-card" onclick="window.open('https://balaflowershop.com/','_blank')">
+        <div class="card-thumbnail thumb-5">
+          <span class="thumb-icon">🌸</span>
+          <span class="card-category-pill">Retail / Floral</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            Bala Flower Shop
+            <span class="card-arrow">↗</span>
+          </div>
+          <div class="card-url">balaflowershop.com</div>
+          <p class="card-desc">A charming flower shop website with product showcases, bouquet galleries, and contact features designed to drive local walk-ins and online orders.</p>
+          <div class="card-tags">
+            <span class="tag">Local Business</span>
+            <span class="tag">Gallery</span>
+            <span class="tag">E-Commerce</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Grand Palace Yercaud -->
+      <div class="project-card" onclick="window.open('https://www.grandpalaceyercaud.com/','_blank')">
+        <div class="card-thumbnail thumb-6">
+          <span class="thumb-icon">🏨</span>
+          <span class="card-category-pill">Hospitality / Hotel</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            Grand Palace Yercaud
+            <span class="card-arrow">↗</span>
+          </div>
+          <div class="card-url">grandpalaceyercaud.com</div>
+          <p class="card-desc">A luxury hotel website for a hill-station resort in Yercaud, featuring room showcases, amenity highlights, photo galleries, and booking CTAs.</p>
+          <div class="card-tags">
+            <span class="tag">Hotel</span>
+            <span class="tag">Tourism</span>
+            <span class="tag">Gallery</span>
+            <span class="tag">Booking</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Nagman Flow -->
+      <div class="project-card" onclick="window.open('https://www.nagmanflow.com/','_blank')">
+        <div class="card-thumbnail thumb-7">
+          <span class="thumb-icon">⚙️</span>
+          <span class="card-category-pill">Industrial / Engineering</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            Nagman Flow
+            <span class="card-arrow">↗</span>
+          </div>
+          <div class="card-url">nagmanflow.com</div>
+          <p class="card-desc">A professional industrial products website for flow-measurement and instrumentation solutions, with structured product pages and inquiry support.</p>
+          <div class="card-tags">
+            <span class="tag">Industrial</span>
+            <span class="tag">B2B</span>
+            <span class="tag">Products</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 KS Legal Advisors -->
+      <div class="project-card" onclick="window.open('https://kslegaladvisors.com/','_blank')">
+        <div class="card-thumbnail thumb-8">
+          <span class="thumb-icon">⚖️</span>
+          <span class="card-category-pill">Legal / Professional</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            KS Legal Advisors
+            <span class="card-arrow">↗</span>
+          </div>
+          <div class="card-url">kslegaladvisors.com</div>
+          <p class="card-desc">A credible law firm website presenting practice areas, attorney profiles, and client-focused content to build trust and generate qualified consultations.</p>
+          <div class="card-tags">
+            <span class="tag">Law Firm</span>
+            <span class="tag">Professional</span>
+            <span class="tag">Lead Gen</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section>
+  <div id="services">
+    <div class="section-label">What I Offer</div>
+    <h2 class="section-title">Services Built Around Your Goals</h2>
+    <div class="services-grid">
+      <div class="service-item">
+        <div class="service-icon">🎨</div>
+        <div class="service-name">UI/UX Design</div>
+        <p class="service-desc">Clean, conversion-focused layouts tailored to your brand and audience.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">💻</div>
+        <div class="service-name">Web Development</div>
+        <p class="service-desc">Fully custom websites built with modern, maintainable code.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🛒</div>
+        <div class="service-name">E-Commerce</div>
+        <p class="service-desc">Online stores with smooth product experiences and secure checkout.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">📱</div>
+        <div class="service-name">Responsive Design</div>
+        <p class="service-desc">Pixel-perfect on every device — desktop, tablet, and mobile.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🔍</div>
+        <div class="service-name">SEO Optimisation</div>
+        <p class="service-desc">Built-in best practices so your site ranks and gets found.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🔧</div>
+        <div class="service-name">Maintenance & Support</div>
+        <p class="service-desc">Ongoing updates, performance monitoring, and technical support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section id="contact">
+  <div class="section-label" style="justify-content:center;">Let's Connect</div>
+  <h2 class="cta-title">Ready to Build Your<br><span>Next Website?</span></h2>
+  <p class="cta-sub">Whether you're starting fresh or upgrading an existing site, I'd love to hear about your project.</p>
+  <a class="cta-btn" href="mailto:pricillamaga@gmail.com">Get In Touch ↗</a>
+  <p style="margin-top:1.5rem; color:rgba(245,240,232,0.35); font-size:0.85rem;">
+    📞 <a href="tel:+919094697598" style="color:rgba(201,168,76,0.7); text-decoration:none;">+91 9094697598</a>
+    &nbsp;·&nbsp;
+    ✉️ <a href="mailto:pricillamaga@gmail.com" style="color:rgba(201,168,76,0.7); text-decoration:none;">pricillamaga@gmail.com</a>
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 &nbsp;·&nbsp; Maga &nbsp;·&nbsp; Web Developer &amp; Performance Marketing Specialist &nbsp;·&nbsp; All Rights Reserved</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Sticky nav on scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = 'fadeUp 0.7s ease both';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.q
